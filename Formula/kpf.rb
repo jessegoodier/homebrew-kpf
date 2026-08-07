@@ -3,8 +3,8 @@ class Kpf < Formula
 
   desc "Kubernetes utility to improve kubectl port-forward reliability and usability"
   homepage "https://github.com/jessegoodier/kpf"
-  url "https://files.pythonhosted.org/packages/b7/6f/24ce3beaf4e96663619015ae78dca219db5f9584392101b64bb3778244e9/kpf-0.12.6.tar.gz"
-  sha256 "ad51f1401e56c1d930126f65f3423b057fd1bbcaed819bd65a2535c57bc2a743"
+  url "https://files.pythonhosted.org/packages/5c/3b/a07c8210a24adb03b49e0e058cb69e5fd3ee3ae50fa9ddbd341e4ddfb28c/kpf-0.13.0.tar.gz"
+  sha256 "abc7768606b94bd61a24a2cf076dae4216a37b8cbf4b3460a7006447040f7d4e"
   license "MIT"
 
   depends_on "python@3.14"
@@ -21,7 +21,7 @@ class Kpf < Formula
 
     # Install kpf and its dependencies directly from PyPI using wheels
     # This bypasses all the build system compatibility issues
-    system libexec/"bin/python", "-m", "pip", "install", "--ignore-requires-python", "kpf==0.12.6"
+    system libexec/"bin/python", "-m", "pip", "install", "--ignore-requires-python", "kpf==0.13.0"
 
     # Create binary symlinks
     bin.install_symlink libexec/"bin/kpf"
@@ -41,6 +41,6 @@ class Kpf < Formula
 
     # Test version output
     version_output = shell_output("#{bin}/kpf --version")
-    assert_match "kpf 0.12.6", version_output
+    assert_match "kpf 0.13.0", version_output
   end
 end
